@@ -24,7 +24,7 @@ const BoardSection = () => {
       image: vpPublicRelationsImage
     },
     {
-      name: 'Valeria Clachei',
+      name: 'Valeria Calchei',
       role: 'VP Resurse Umane',
       image: vpHumanResourcesImage
     }
