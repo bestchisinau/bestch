@@ -1,7 +1,7 @@
 import useCopy from '../use-copy'
 import RailHeading from '../components/rail-heading'
 import { Fade, Wipe } from '../motion/primitives'
-import workshopPhoto from '../../../assets/about-us/about-us-11.jpg'
+import workshopPhoto from '../../../assets/about-us/about-us-11.webp'
 
 const ExplainerSection = () => {
   const { copy } = useCopy()

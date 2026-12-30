@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 // Every photo of the group lives in the gallery folder; the contact sheet
 // picks them all up so adding a picture never requires a code change.
-const galleryModules = import.meta.glob<string>('../../../assets/about-us/gallery/*.jpg', {
+const galleryModules = import.meta.glob<string>('../../../assets/about-us/gallery/*.webp', {
   eager: true,
   import: 'default'
 })

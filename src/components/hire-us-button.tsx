@@ -1,6 +1,6 @@
 import useCursorSize from '../lib/use-cursor-size'
 import GsapMagnetic from './gsap-magnetic'
-import hireUsButton from '../assets/hire-us-button.png'
+import hireUsButton from '../assets/hire-us-button.webp'
 import hireUsArrow from '../assets/hire-us-arrow.svg'
 
 type HireUsButtonProps = {

@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/go/rc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/go/rc/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/go/(.+)",
+      "destination": "/api/go/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

@@ -3,7 +3,7 @@ import useCopy from '../use-copy'
 import RailHeading from '../components/rail-heading'
 import { Fade, Wipe } from '../motion/primitives'
 import { facebookUrl, instagramUrl, linkedinUrl } from '../data'
-import groupPhoto from '../../../assets/about-us/best-text-group-photo.jpg'
+import groupPhoto from '../../../assets/about-us/best-text-group-photo.webp'
 
 const AboutBestSection = () => {
   const { copy } = useCopy()

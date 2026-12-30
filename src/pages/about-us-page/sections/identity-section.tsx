@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import classroomPhoto from '../../../assets/about-us/about-us-21.jpg'
+import classroomPhoto from '../../../assets/about-us/about-us-21.webp'
 
 const values = [
   {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 
-import bestChisinau from '../assets/best-chisinau.png'
+import bestChisinau from '../assets/best-chisinau.webp'
 
 type LoadingScreenProps = {
   ready?: boolean

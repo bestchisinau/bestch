@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import groupPhoto from '../../../assets/about-us/best-text-group-photo.jpg'
+import groupPhoto from '../../../assets/about-us/best-text-group-photo.webp'
 
 const AboutCoverSection = () => {
   const { t } = useTranslation()

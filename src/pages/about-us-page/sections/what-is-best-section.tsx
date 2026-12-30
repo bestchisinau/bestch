@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import hoodiesPhoto from '../../../assets/about-us/best-chisinau-about-us.jpg'
+import hoodiesPhoto from '../../../assets/about-us/best-chisinau-about-us.webp'
 
 const WhatIsBestSection = () => {
   const { t } = useTranslation()

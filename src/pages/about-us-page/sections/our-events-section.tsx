@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import ebecPhoto from '../../../assets/about-us/about-us-11.jpg'
+import ebecPhoto from '../../../assets/about-us/about-us-11.webp'
 
 const events = [
   {

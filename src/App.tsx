@@ -1,120 +1,79 @@
-import { useEffect, useState, useRef, useCallback } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import i18next from 'i18next'
-import gsap from 'gsap'
 
 import Header from './components/header'
 import Footer from './components/footer'
-import LoadingScreen from './components/loading-screen'
-import LandingPage from './pages/landing-page'
-import AboutUsPage from './pages/about-us-page'
-import RubeGoldbergPage from './pages/rube-goldberg-page'
-import WebDevelopmentPage from './pages/web-development-page'
-import WebDesignPage from './pages/web-design-page'
-import SeoPage from './pages/seo-page'
-import MaintenanceAndSupportPage from './pages/maintenance-page'
-import PrivacyPolicyPage from './pages/privacy-policy-page'
-import RcPage from './pages/rc-page'
-import CmsRouter from './pages/cms-page'
-import InteractiveCursorGSAP from './components/interactive-cursor-gsap'
 import Dialog from './components/dialog'
-import { fetchCmsPages } from './lib/cms'
+import LandingPage from './pages/landing-page'
 
-/**
- * @todo: Use the CoverSection as a component.
- * @todo Optimize the table-of-contents component and the table-of-contents-section (see lodash?)
- */
+const AboutUsPage = lazy(() => import('./pages/about-us-page'))
+const RubeGoldbergPage = lazy(() => import('./pages/rube-goldberg-page'))
+const WebDevelopmentPage = lazy(() => import('./pages/web-development-page'))
+const WebDesignPage = lazy(() => import('./pages/web-design-page'))
+const SeoPage = lazy(() => import('./pages/seo-page'))
+const MaintenanceAndSupportPage = lazy(() => import('./pages/maintenance-page'))
+const PrivacyPolicyPage = lazy(() => import('./pages/privacy-policy-page'))
+const RcPage = lazy(() => import('./pages/rc-page'))
+const CmsRouter = lazy(() => import('./pages/cms-page'))
+
+const RouteFallback = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-best-ink">
+    <div
+      className="w-7 h-7 rounded-full border-2 border-white/20 border-t-best-red animate-spin"
+      role="status"
+      aria-label="Loading"
+    />
+  </div>
+)
 
 const App = () => {
-  const { pathname } = useLocation()
-  const isHomePage = pathname === '/'
-  const isRubeGoldbergPage = pathname === '/rube-goldberg'
-  const [cmsReady, setCmsReady] = useState(false)
-  const [zoomDone, setZoomDone] = useState(false)
-  const [introDone, setIntroDone] = useState(false)
-  const contentRef = useRef<HTMLDivElement | null>(null)
-
-  // Stable identities so the LoadingScreen timeline effect is not restarted
-  // on unrelated re-renders.
-  const handleZoomComplete = useCallback(() => setZoomDone(true), []);
-  const handleIntroComplete = useCallback(() => setIntroDone(true), []);
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
     const storedLanguage = localStorage.getItem('language')
     const language = storedLanguage ? storedLanguage : 'ro'
-
-    if (language) i18next.changeLanguage(language);
-  }, []);
+    i18next.changeLanguage(language)
+  }, [])
 
   useEffect(() => {
-    if (!isHomePage || introDone) return
-
-    let active = true
-
-    // fetchCmsPages never rejects (it resolves to [] on failure), so the
-    // loading screen is guaranteed to disappear.
-    fetchCmsPages().then(() => {
-      if (active) setCmsReady(true);
-    });
-
-    return () => {
-      active = false
-    }
-  }, [introDone, isHomePage])
-
-  // Fade the page in once the logo zoom has finished.
-  useEffect(() => {
-    if (!isHomePage || !zoomDone || !contentRef.current) return
-
-    const tween = gsap.to(contentRef.current, {
-      opacity: 1,
-      duration: 0.8,
-      ease: "power1.inOut",
-    });
-
-    return () => {
-      tween.kill()
-    }
-  }, [isHomePage, zoomDone])
-
-  const contentReady = !isHomePage || cmsReady || introDone
+    if (!hash) return
+    const targetId = hash.replace(/^#/, '')
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(targetId)
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [pathname, hash])
 
   return (
-    <>
-      {isHomePage && !introDone && (
-        <LoadingScreen
-          ready={cmsReady}
-          onZoomComplete={handleZoomComplete}
-          onComplete={handleIntroComplete}
-        />
-      )}
-      {contentReady && (
-        <div ref={contentRef} className={isHomePage && !zoomDone ? 'opacity-0' : ''}>
-          <Header />
-          <main>
-            {!isRubeGoldbergPage && <InteractiveCursorGSAP />}
-            <Dialog />
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="about-us" element={<AboutUsPage />} />
-              <Route path="rube-goldberg" element={<RubeGoldbergPage />} />
-              <Route path="web-development" element={<WebDevelopmentPage />} />
-              <Route path="web-design" element={<WebDesignPage />} />
-              <Route
-                path="maintenance-&-support"
-                element={<MaintenanceAndSupportPage />}
-              />
-              <Route path="seo" element={<SeoPage />} />
-              <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="go/rc" element={<RcPage />} />
-              <Route path="*" element={<CmsRouter />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      )}
-    </>
-  );
-};
+    <div className="min-h-screen flex flex-col bg-best-ink text-white overflow-x-clip">
+      <Header />
+      <main className="flex-1">
+        <Dialog />
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="about-us" element={<AboutUsPage />} />
+            <Route path="rube-goldberg" element={<RubeGoldbergPage />} />
+            <Route path="web-development" element={<WebDevelopmentPage />} />
+            <Route path="web-design" element={<WebDesignPage />} />
+            <Route
+              path="maintenance-&-support"
+              element={<MaintenanceAndSupportPage />}
+            />
+            <Route path="seo" element={<SeoPage />} />
+            <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="go/rc" element={<RcPage />} />
+            <Route path="*" element={<CmsRouter />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
+  )
+}
 
-export default App;
+export default App

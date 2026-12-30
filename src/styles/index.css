@@ -5,70 +5,97 @@
 @font-face {
   font-family: 'Nohemi';
   src: local('Nohemi'),
-    url(../fonts/Nohemi/Nohemi-Light-BF6438cc583f70b.otf) format('opentype');
+    url(../fonts/Nohemi/Nohemi-Light-BF6438cc583f70b.woff2) format('woff2');
   font-weight: 300;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Nohemi';
   src: local('Nohemi'),
-    url(../fonts/Nohemi/Nohemi-Regular-BF6438cc58b98fc.otf) format('opentype');
+    url(../fonts/Nohemi/Nohemi-Regular-BF6438cc58b98fc.woff2) format('woff2');
   font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Nohemi';
   src: local('Nohemi'),
-    url(../fonts/Nohemi/Nohemi-Medium-BF6438cc581a509.otf) format('opentype');
+    url(../fonts/Nohemi/Nohemi-Medium-BF6438cc581a509.woff2) format('woff2');
   font-weight: 500;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Nohemi';
   src: local('Nohemi'),
-    url(../fonts/Nohemi/Nohemi-SemiBold-BF6438cc588b5e5.otf) format('opentype');
+    url(../fonts/Nohemi/Nohemi-SemiBold-BF6438cc588b5e5.woff2) format('woff2');
   font-weight: 600;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Nohemi';
   src: local('Nohemi'),
-    url(../fonts/Nohemi/Nohemi-Bold-BF6438cc5812315.otf) format('opentype');
+    url(../fonts/Nohemi/Nohemi-Bold-BF6438cc5812315.woff2) format('woff2');
   font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Humane';
-  src: local('Humane'), url(../fonts/Humane/Humane-Regular.otf) format('opentype');
+  src: local('Humane'), url(../fonts/Humane/Humane-Regular.woff2) format('woff2');
   font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Humane';
-  src: local('Humane'), url(../fonts/Humane/Humane-Medium.otf) format('opentype');
+  src: local('Humane'), url(../fonts/Humane/Humane-Medium.woff2) format('woff2');
   font-weight: 500;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Humane';
-  src: local('Humane'), url(../fonts/Humane/Humane-SemiBold.otf) format('opentype');
+  src: local('Humane'), url(../fonts/Humane/Humane-SemiBold.woff2) format('woff2');
   font-weight: 600;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Humane';
-  src: local('Humane'), url(../fonts/Humane/Humane-Bold.otf) format('opentype');
+  src: local('Humane'), url(../fonts/Humane/Humane-Bold.woff2) format('woff2');
   font-weight: 700;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Nohemi', sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Nohemi', sans-serif;
   font-weight: 400;
-  background-color: #141414;
+  background-color: #0d0d0d;
+  color: #ffffff;
   text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  /* background-image: url('../assets/Background.svg'); */
-  background-image: url('../assets/Background.png');
-  background-repeat: no-repeat;
-  background-size: cover;
+.hero-grid-bg {
+  background-color: #f6f6f6;
+  background-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.04) 1px,
+    transparent 1px
+  );
+  background-size: 96px 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
